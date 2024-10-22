@@ -8,12 +8,20 @@
 
 config_version=5
 
+[Project Monster Magnet]
+
+config/ninetailsrabbit.fsm/update_notification_enabled=true
+
 [application]
 
 config/name="Project Monster Magnet"
 run/main_scene="res://entities/Player/player.tscn"
 config/features=PackedStringArray("4.3", "Forward Plus")
 config/icon="res://assets/icon.svg"
+
+[autoload]
+
+DebugMenu="*res://addons/debug_menu/debug_menu.tscn"
 
 [display]
 
