@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=3 uid="uid://b1uhbvea0l78w"]
+
+[ext_resource type="PackedScene" uid="uid://d1asgtnyasba6" path="res://Scene/map.tscn" id="1_vgoy0"]
+[ext_resource type="PackedScene" uid="uid://o8f6u1642kj6" path="res://Scene/player.tscn" id="2_8l13g"]
+[ext_resource type="PackedScene" uid="uid://cggqb75a8w8r" path="res://Addons/debug_menu/debug_menu.tscn" id="3_kxs1g"]
+[ext_resource type="PackedScene" uid="uid://cnc8hsp4h5ffi" path="res://Scene/enemy.tscn" id="4_sfs0e"]
+
+[node name="Main" type="Node2D"]
+
+[node name="CanvasLayer" parent="." instance=ExtResource("3_kxs1g")]
+
+[node name="Map" parent="." instance=ExtResource("1_vgoy0")]
+
+[node name="Player" parent="." instance=ExtResource("2_8l13g")]
+
+[node name="Enemy" parent="." instance=ExtResource("4_sfs0e")]
+position = Vector2(294, -265)
+collision_layer = 2
+collision_mask = 2

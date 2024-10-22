@@ -1,0 +1,65 @@
+[gd_scene load_steps=5 format=3 uid="uid://d3segnugeuje3"]
+
+[ext_resource type="Texture2D" uid="uid://ch8r76lpdbg8s" path="res://ui/skillbar.png" id="1_o7kqx"]
+[ext_resource type="Texture2D" uid="uid://cdkgawrpamt57" path="res://ui/skillbar2.png" id="2_hmixu"]
+[ext_resource type="Script" path="res://ui/spell_button.gd" id="3_gpu7m"]
+[ext_resource type="Texture2D" uid="uid://7bhvcvrkg0jl" path="res://ui/blank20x20.png" id="4_qnrfo"]
+
+[node name="SkillButton" type="TextureButton"]
+offset_right = 24.0
+offset_bottom = 24.0
+texture_normal = ExtResource("1_o7kqx")
+texture_pressed = ExtResource("2_hmixu")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("3_gpu7m")
+
+[node name="CooldownBar" type="TextureProgressBar" parent="."]
+layout_mode = 1
+offset_right = 20.0
+offset_bottom = 20.0
+scale = Vector2(1.2, 1.2)
+value = 75.0
+fill_mode = 5
+texture_progress = ExtResource("4_qnrfo")
+tint_progress = Color(0.0745098, 0.0745098, 0.0745098, 0.67451)
+
+[node name="Key" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = -13.0
+offset_right = 7.0
+offset_bottom = 1.0
+grow_vertical = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
+text = "1"
+vertical_alignment = 2
+
+[node name="Time" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -13.0
+offset_bottom = 12.0
+grow_horizontal = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 8
+text = "0.0
+"
+vertical_alignment = 2
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="Panel" type="Panel" parent="."]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 24.0
+offset_bottom = 24.0
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
