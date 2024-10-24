@@ -1,4 +1,4 @@
-class_name Attack extends EnemyState
+class_name EnemyAttack extends EnemyState
 
 var animation_player : AnimationPlayer
 

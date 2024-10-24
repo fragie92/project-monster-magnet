@@ -14,7 +14,7 @@ func enter() -> void:
 	%StateLabel.text = "Chase"
 
 func exit(_next_state: MachineState) -> void:
-	pass
+	target = null
 	
 func physics_update(_delta: float):
 		owner.velocity = owner.direction * owner.move_speed
@@ -28,5 +28,5 @@ func update(_delta: float):
 	if owner.distance_between_target() > max_distance_to_target:
 		FSM.change_state_to(Wander)
 	if owner.is_attackable:
-		FSM.change_state_to(Attack)
+		FSM.change_state_to(EnemyAttack)
 	

@@ -64,3 +64,4 @@ func _on_detection_range_body_entered(body : Player):
 	#signal come from PerceptionRange
 	owner.target = body	
 	FSM.change_state_to(Chase)
+	

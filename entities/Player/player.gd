@@ -1,33 +1,37 @@
 class_name Player extends Entity
 
-@onready var player_animations := $AnimatedSprite2D
+@export var animation_player : AnimationPlayer ##Required to play player animations!
+
 @onready var ability_manager = $AbilityManager
 
 const SPEED := 300.0
 
 enum States {IDLE, RUNNING, ATTACKING}
 var state : States
-var player_direction : Vector2
+var direction : Vector2
 var is_attacking := false
+
+func _ready():
+	assert(animation_player, "AnimationPlayer not assigned!! Check PLAYER inspector")
 
 
 func _physics_process(_delta) -> void:
 
-	player_direction = Input.get_vector("left", "right", "forward", "backward")
+	direction = Input.get_vector("left", "right", "forward", "backward")
 	set_state()
 
 	match state:
 		States.IDLE:
 			stop()
-			player_animations.play("idle")
+			animation_player.update_animation("idle", direction)
 		States.RUNNING:
-			move(player_direction)
-			sprite_flipped(player_direction, player_animations)
-			player_animations.play("run")
+			move(direction)
+			#sprite_flipped(direction, animation_player)
+			animation_player.update_animation("walk", direction)
 		States.ATTACKING:
 			is_attacking = true
 			stop()
-			player_animations.play("basic_attack_horizontal")
+			animation_player.update_animation("melee_attack", direction)
 			
 
 	
@@ -49,19 +53,17 @@ func set_state() -> void:
 		state = States.ATTACKING
 		
 		
-	elif player_direction != Vector2.ZERO and not is_attacking:
+	elif direction != Vector2.ZERO and not is_attacking:
 		state = States.RUNNING
 		
-	elif player_direction == Vector2.ZERO and not is_attacking:
+	elif direction == Vector2.ZERO and not is_attacking:
 		state = States.IDLE
 	
-func move(direction: Vector2) -> void:
-	velocity.x = direction.x * SPEED
-	velocity.y = direction.y * SPEED	
+func move(dir: Vector2) -> void:
+	velocity.x = dir.x * SPEED
+	velocity.y = dir.y * SPEED	
 	move_and_slide()
 	
 func stop() -> void:
 	velocity = Vector2.ZERO
 	
-func _on_animated_sprite_2d_animation_finished():
-	is_attacking = false
