@@ -10,9 +10,10 @@ func sprite_flipped(dir : Vector2, sprite) -> void:
 		sprite.flip_h = false
 
 
-func take_damage() -> void:
+func take_damage(amount : int ) -> void:
 	#temporary func. will be refactor
-	self.health -= 1
+	self.health -= amount
+	print(self.health)
 	if self.health < 1:
 		die()
 

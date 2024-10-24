@@ -11,6 +11,7 @@ var is_attackable : bool = false
 
 func _ready():
 	assert (animation_player, "AnimationPlayer not Assigned! Check 'Enemy' inspector")
+	health = 50
 	
 func _process(_delta):
 		#update direction

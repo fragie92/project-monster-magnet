@@ -1254,7 +1254,6 @@ script = ExtResource("5_ukhfb")
 
 [node name="Chase" type="Node" parent="FiniteStateMachine"]
 script = ExtResource("5_tleft")
-max_distance_to_target = null
 
 [node name="EnemyAttack" type="Node" parent="FiniteStateMachine"]
 script = ExtResource("6_ml1eb")

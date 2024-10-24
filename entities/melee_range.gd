@@ -14,4 +14,5 @@ func _on_body_entered(_body : Player):
 	
 
 func _on_body_exited(_body : Player):
-	owner.is_attackable = false
+	if owner:
+		owner.is_attackable = false

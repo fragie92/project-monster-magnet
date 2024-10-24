@@ -1,10 +1,11 @@
-[gd_scene load_steps=27 format=3 uid="uid://o8f6u1642kj6"]
+[gd_scene load_steps=30 format=3 uid="uid://o8f6u1642kj6"]
 
 [ext_resource type="Script" path="res://entities/Player/player.gd" id="1_8xfbc"]
 [ext_resource type="Script" path="res://scripts/debug_node.gd" id="2_7g7q7"]
 [ext_resource type="Texture2D" uid="uid://dh327schn1u83" path="res://entities/Player/Torch_Purple.png" id="2_rx236"]
 [ext_resource type="Script" path="res://scripts/animation_player.gd" id="3_e615j"]
 [ext_resource type="Script" path="res://abilities/ability_manager.gd" id="3_vxxbo"]
+[ext_resource type="Script" path="res://entities/hit_box.gd" id="3_y7mo2"]
 [ext_resource type="PackedScene" uid="uid://ctucq26myyhvr" path="res://abilities/Fireball/fireball.tscn" id="4_3x2bg"]
 [ext_resource type="Script" path="res://addons/ninetailsrabbit.fsm/src/finite-state-machine.gd" id="4_s2hfq"]
 [ext_resource type="Script" path="res://entities/Player/player_idle_state.gd" id="5_ta17r"]
@@ -79,7 +80,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [false]
+"values": [true]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -288,8 +289,8 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_hadx0"]
 resource_name = "melee_attack_down"
-length = 0.9
-step = 0.15
+length = 0.6
+step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -297,7 +298,7 @@ tracks/0/path = NodePath(".:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6, 0.75),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [21, 22, 23, 24, 25, 26]
@@ -345,7 +346,7 @@ tracks/4/path = NodePath("../HitBox/CollisionShape2D:disabled")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.45, 0.6),
+"times": PackedFloat32Array(0, 0.3, 0.5),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [true, false, true]
@@ -372,7 +373,7 @@ tracks/6/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [21.0]
+"values": [25.0]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
@@ -389,8 +390,8 @@ tracks/7/keys = {
 
 [sub_resource type="Animation" id="Animation_1fw3q"]
 resource_name = "melee_attack_left"
-length = 0.9
-step = 0.15
+length = 0.6
+step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -398,7 +399,7 @@ tracks/0/path = NodePath(".:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6, 0.75),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [14, 15, 16, 17, 18, 19]
@@ -446,7 +447,7 @@ tracks/4/path = NodePath("../HitBox/CollisionShape2D:disabled")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.45, 0.6),
+"times": PackedFloat32Array(0, 0.3, 0.5),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [true, false, true]
@@ -473,7 +474,7 @@ tracks/6/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [21.0]
+"values": [25.0]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
@@ -490,8 +491,8 @@ tracks/7/keys = {
 
 [sub_resource type="Animation" id="Animation_mwaqr"]
 resource_name = "melee_attack_right"
-length = 0.9
-step = 0.15
+length = 0.6
+step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -499,7 +500,7 @@ tracks/0/path = NodePath(".:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6, 0.75),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [14, 15, 16, 17, 18, 19]
@@ -547,7 +548,7 @@ tracks/4/path = NodePath("../HitBox/CollisionShape2D:disabled")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.45, 0.6),
+"times": PackedFloat32Array(0, 0.3, 0.4),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [true, false, true]
@@ -574,7 +575,7 @@ tracks/6/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [21.0]
+"values": [25.0]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
@@ -591,8 +592,8 @@ tracks/7/keys = {
 
 [sub_resource type="Animation" id="Animation_u12g5"]
 resource_name = "melee_attack_up"
-length = 0.9
-step = 0.15
+length = 0.6
+step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -600,7 +601,7 @@ tracks/0/path = NodePath(".:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6, 0.75),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [28, 29, 30, 31, 32, 33]
@@ -639,7 +640,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, -45)]
+"values": [Vector2(0, -55)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -648,7 +649,7 @@ tracks/4/path = NodePath("../HitBox/CollisionShape2D:disabled")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.45, 0.6),
+"times": PackedFloat32Array(0, 0.3, 0.5),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [true, false, true]
@@ -675,7 +676,7 @@ tracks/6/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [21.0]
+"values": [25.0]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
@@ -687,7 +688,7 @@ tracks/7/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [76.0]
+"values": [90.0]
 }
 
 [sub_resource type="Animation" id="Animation_4nomd"]
@@ -858,9 +859,70 @@ tracks/2/keys = {
 "values": [Vector2(0, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_3ohx1"]
+resource_name = "idle"
+length = 0.7
+loop_mode = 1
+step = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_4ofj0"]
+resource_name = "walk"
+length = 0.9
+loop_mode = 1
+step = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [7, 8, 9, 10, 11, 12]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_qa5q1"]
 _data = {
 "RESET": SubResource("Animation_5027i"),
+"idle": SubResource("Animation_3ohx1"),
 "idle_down": SubResource("Animation_pkm04"),
 "idle_left": SubResource("Animation_tlsq5"),
 "idle_right": SubResource("Animation_mvo05"),
@@ -869,6 +931,7 @@ _data = {
 "melee_attack_left": SubResource("Animation_1fw3q"),
 "melee_attack_right": SubResource("Animation_mwaqr"),
 "melee_attack_up": SubResource("Animation_u12g5"),
+"walk": SubResource("Animation_4ofj0"),
 "walk_down": SubResource("Animation_4nomd"),
 "walk_left": SubResource("Animation_t3q0u"),
 "walk_right": SubResource("Animation_pp8wn"),
@@ -888,10 +951,15 @@ hframes = 7
 vframes = 5
 
 [node name="HitBox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 2
+monitorable = false
+script = ExtResource("3_y7mo2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
 position = Vector2(58, -5)
 shape = SubResource("CapsuleShape2D_oye6u")
+disabled = true
 debug_color = Color(0.967873, 0.181204, 0.102896, 0.615686)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
@@ -899,7 +967,7 @@ root_node = NodePath("../Sprite2D")
 libraries = {
 "": SubResource("AnimationLibrary_qa5q1")
 }
-autoplay = "idle_right"
+autoplay = "idle"
 script = ExtResource("3_e615j")
 
 [node name="FiniteStateMachine" type="Node" parent="." node_paths=PackedStringArray("current_state")]
@@ -912,7 +980,7 @@ script = ExtResource("5_ta17r")
 [node name="Walk" type="Node" parent="FiniteStateMachine"]
 script = ExtResource("6_wnwqe")
 
-[node name="Attack" type="Node" parent="FiniteStateMachine"]
+[node name="PlayerAttack" type="Node" parent="FiniteStateMachine"]
 script = ExtResource("6_4mh0a")
 
 [node name="AbilityManager" type="Node2D" parent="."]
@@ -935,3 +1003,14 @@ offset_top = 15.0
 offset_right = -21.0
 offset_bottom = 38.0
 text = "W"
+
+[node name="StateLabel" type="Label" parent="Debug"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -24.0
+offset_top = -54.0
+offset_right = 21.0
+offset_bottom = -31.0
+text = "WALK"
+
+[connection signal="body_entered" from="HitBox" to="HitBox" method="_on_body_entered"]
